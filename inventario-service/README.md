@@ -27,7 +27,13 @@ docker compose up -d mysql
 mvn clean install        # compila + ejecuta pruebas + genera el .jar
 # (también: mvn clean package  /  mvn test)
 
-# 5. Ejecutar la aplicación (puerto 8082)
+# 5. Cargar las variables del .env (las claves ya no tienen valor por defecto)
+#    Git Bash / Linux / macOS:
+set -a; source .env; set +a
+#    PowerShell:
+#    Get-Content .env | Where-Object { $_ -match '^[A-Za-z_]+=' } | ForEach-Object { $k,$v = $_ -split '=',2; Set-Item "env:$k" $v }
+
+# 6. Ejecutar la aplicación (puerto 8082)
 java -jar target/inventario-service-1.0.0.jar
 # o bien: mvn spring-boot:run
 ```
