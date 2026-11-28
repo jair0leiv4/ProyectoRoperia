@@ -86,3 +86,6 @@ Cada servicio sigue la arquitectura en capas `controller / service / repository 
 
 ## Flujo de ramas Git
 `main` (estable) ← `develop` (integración) ← `feature/*` (cada funcionalidad), con commits descriptivos.
+
+## Docker Swarm
+Ver [swarm/README.md](swarm/README.md).
